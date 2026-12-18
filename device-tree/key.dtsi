@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Include once in the matching base tree after checking pin ownership.
+/ {
+    key {
+        compatible = "songziyu,key";
+        status = "okay";
+        pinctrl-names = "default";
+        pinctrl-0 = <&exp4_key_pins>;
+        key-gpio = <&{/bus@0/gpio@c2f0000} 26 1>;
+        interrupt-parent = <&{/bus@0/gpio@c2f0000}>;
+        interrupts = <26 3>;
+    };
+};
+
+&{/bus@0/pinmux@c300000} {
+    exp4_key_pins: exp4-key-pins {
+        key-input {
+            nvidia,pins = "gen8_i2c_sda_pdd2";
+            nvidia,function = "rsvd1";
+            nvidia,pull = <0>;
+            nvidia,tristate = <1>;
+            nvidia,enable-input = <1>;
+            nvidia,gpio-mode = <0>;
+        };
+    };
+};

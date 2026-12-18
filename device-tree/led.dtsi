@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Include once in the matching base tree after checking pin ownership.
+/ {
+    gpioled {
+        compatible = "songziyu,jetson-gpioled";
+        status = "okay";
+        pinctrl-names = "default";
+        pinctrl-0 = <&exp3_led_pins>;
+        led-gpio = <&{/bus@0/gpio@2200000} 166 0>;
+    };
+};
+
+&{/bus@0/pinmux@2430000} {
+    exp3_led_pins: exp3-led-pins {
+        led-output {
+            nvidia,pins = "soc_gpio59_pac6";
+            nvidia,function = "rsvd2";
+            nvidia,pull = <0>;
+            nvidia,tristate = <0>;
+            nvidia,enable-input = <1>;
+            nvidia,gpio-mode = <0>;
+        };
+    };
+};

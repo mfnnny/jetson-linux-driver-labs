@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: GPL-2.0-only
+&{/bus@0/i2c@c240000} {
+    status = "okay";
+
+    ap3216c@1e {
+        compatible = "songziyu,ap3216c";
+        reg = <0x1e>;
+        status = "okay";
+    };
+};
